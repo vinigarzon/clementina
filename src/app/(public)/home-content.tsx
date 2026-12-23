@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/container";
 import { useT, useLocale } from "@/i18n/locale-context";
 import { HeroCarousel } from "@/components/home/hero-carousel";
 import { QuoteSection } from "@/components/home/quote-section";
+import { FaqSection } from "@/components/home/faq-section";
 
 interface HomeEventType {
   slug: string;
@@ -280,6 +281,8 @@ export function HomeContent({
           </Container>
         </section>
       )}
+
+      <FaqSection />
 
       {/* CTA FINAL */}
       <section className="py-24 sm:py-32 bg-clementina-800 text-cream-50">

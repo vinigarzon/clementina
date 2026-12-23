@@ -39,10 +39,10 @@ export const messages: Record<Locale, Messages> = {
     "common.until": "Hasta",
 
     // ============ HOME ============
-    "home.hero.eyebrow": "Carchi · Ecuador",
+    "home.hero.eyebrow": "Salón de eventos en Tulcán, Carchi",
     "home.hero.title": "Donde cada celebración encuentra su lugar",
     "home.hero.description":
-      "Una finca exclusiva para bodas, quinces, grados y eventos corporativos, con servicio integral y atención personalizada en un entorno natural impresionante.",
+      "Salón y jardines para bodas, quince años, graduaciones y eventos corporativos, con servicio integral y atención personalizada en un entorno natural impresionante.",
     "home.hero.cta1": "Conoce los eventos",
     "home.hero.cta2": "Cotizar mi evento",
     "home.hero.scroll": "↓ Descubre más",
@@ -59,6 +59,8 @@ export const messages: Record<Locale, Messages> = {
     "home.events.eyebrow": "Lo que celebramos",
     "home.events.title": "Cada evento merece su propia historia",
     "home.events.viewAll": "Ver todos los tipos de evento",
+
+    "home.faq.title": "Preguntas frecuentes",
 
     "home.cta.title": "Hablemos de tu evento",
     "home.cta.description":
@@ -77,7 +79,7 @@ export const messages: Record<Locale, Messages> = {
       "Protegido por reCAPTCHA. Aplican la Política de Privacidad y los Términos de Servicio de Google.",
 
     // ============ LA FINCA ============
-    "lafinca.hero.eyebrow": "La Finca · Carchi, Ecuador",
+    "lafinca.hero.eyebrow": "Salón de eventos · Tulcán, Carchi",
     "lafinca.hero.title":
       "Más que un venue, una finca pensada para celebrar en grande",
     "lafinca.hero.description":
@@ -175,7 +177,7 @@ export const messages: Record<Locale, Messages> = {
     "lafinca.cta.button2": "Conocer tipos de eventos",
 
     // ============ TIPOS DE EVENTOS (lista) ============
-    "events.list.hero.eyebrow": "Eventos",
+    "events.list.hero.eyebrow": "Eventos en Tulcán",
     "events.list.hero.title": "Cada celebración encuentra su lugar",
     "events.list.hero.description":
       "Desde una boda íntima hasta una convención corporativa, la finca se adapta al estilo y la escala de tu evento.",
@@ -184,6 +186,7 @@ export const messages: Record<Locale, Messages> = {
 
     // ============ TIPO DE EVENTO (detalle) ============
     "event.breadcrumb": "Eventos",
+    "event.inCity": "en Tulcán",
     "event.cta.quote": "Cotizar este evento",
     "event.experience.eyebrow": "La experiencia",
     "event.experience.title": "Pensado para que solo te ocupes de disfrutar",
@@ -344,7 +347,7 @@ export const messages: Record<Locale, Messages> = {
     "common.until": "Until",
 
     // ============ HOME ============
-    "home.hero.eyebrow": "Carchi · Ecuador",
+    "home.hero.eyebrow": "Event venue in Tulcán, Ecuador",
     "home.hero.title": "Where every celebration finds its place",
     "home.hero.description":
       "An exclusive venue for weddings, sweet sixteens, graduations and corporate events, with full service and personalized attention in a stunning natural setting.",
@@ -364,6 +367,8 @@ export const messages: Record<Locale, Messages> = {
     "home.events.title": "Every event deserves its own story",
     "home.events.viewAll": "View all event types",
 
+    "home.faq.title": "Frequently asked questions",
+
     "home.cta.title": "Let's talk about your event",
     "home.cta.description":
       "Tell us what you're imagining and we'll help make it happen. No pressure, no rush.",
@@ -381,7 +386,7 @@ export const messages: Record<Locale, Messages> = {
       "Protected by reCAPTCHA. Google's Privacy Policy and Terms of Service apply.",
 
     // ============ THE VENUE (LA FINCA) ============
-    "lafinca.hero.eyebrow": "The Venue · Carchi, Ecuador",
+    "lafinca.hero.eyebrow": "Event venue · Tulcán, Ecuador",
     "lafinca.hero.title":
       "More than a venue — an estate designed to celebrate in style",
     "lafinca.hero.description":
@@ -481,7 +486,7 @@ export const messages: Record<Locale, Messages> = {
     "lafinca.cta.button2": "See event types",
 
     // ============ EVENT TYPES (list) ============
-    "events.list.hero.eyebrow": "Events",
+    "events.list.hero.eyebrow": "Events in Tulcán",
     "events.list.hero.title": "Every celebration finds its place",
     "events.list.hero.description":
       "From an intimate wedding to a corporate convention, the venue adapts to the style and scale of your event.",
@@ -490,6 +495,7 @@ export const messages: Record<Locale, Messages> = {
 
     // ============ EVENT TYPE (detail) ============
     "event.breadcrumb": "Events",
+    "event.inCity": "in Tulcán",
     "event.cta.quote": "Request a quote",
     "event.experience.eyebrow": "The experience",
     "event.experience.title": "Designed so all you do is enjoy",

@@ -100,7 +100,7 @@ export function EventTypeContent({
           </nav>
 
           <h1 className="font-display text-5xl sm:text-6xl md:text-7xl text-cream-50 leading-[1.05] max-w-4xl drop-shadow-lg">
-            {title}
+            {title} {t("event.inCity")}
           </h1>
           <p className="font-sans text-lg sm:text-xl text-cream-100/95 leading-relaxed max-w-2xl mt-8 drop-shadow">
             {short}

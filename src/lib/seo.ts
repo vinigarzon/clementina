@@ -76,47 +76,47 @@ export function pageMetadata(seo: PageSeo): Metadata {
 
 const EVENT_SEO: Record<string, { title: string; description: string }> = {
   bodas: {
-    title: "Bodas en Tulcán, Carchi | Finca La Clementina",
+    title: "Salón para bodas en Tulcán, Carchi | Finca La Clementina",
     description:
-      "Celebra tu boda en Tulcán: ceremonia al aire libre, jardines, recepción, catering y decoración floral. Consulta fechas y pide tu cotización.",
+      "Salón y jardines para bodas en Tulcán, Carchi: ceremonia al aire libre, recepción, catering y flores. Consulta fechas y pide tu cotización.",
   },
   "quince-anos": {
-    title: "Fiestas de quince años en Tulcán | Finca La Clementina",
+    title: "Salón para quince años en Tulcán | Finca La Clementina",
     description:
       "Fiestas de quince años en Tulcán, Carchi: vals, sesión de fotos en los jardines, mesa de dulces, decoración y música. Consulta fechas y cotiza.",
   },
   graduaciones: {
-    title: "Graduaciones en Tulcán, Carchi | Finca La Clementina",
+    title: "Salón para graduaciones en Tulcán | Finca La Clementina",
     description:
       "Fiestas de graduación en Tulcán, Carchi, para familias, colegios y promociones: cena, brindis, fotos y música. Consulta fechas y cotiza.",
   },
   corporativos: {
-    title: "Eventos corporativos en Tulcán | Finca La Clementina",
+    title: "Salón para eventos corporativos en Tulcán | La Clementina",
     description:
       "Reuniones, lanzamientos, capacitaciones y celebraciones de empresa en Tulcán, Carchi, con catering y áreas verdes. Pide tu cotización.",
   },
   "bautizos-comuniones": {
-    title: "Bautizos y comuniones en Tulcán | Finca La Clementina",
+    title: "Salón para bautizos y comuniones en Tulcán | La Clementina",
     description:
       "Bautizos y primeras comuniones en Tulcán, Carchi: un espacio familiar con jardines, menú, mesa dulce y decoración. Consulta fechas y cotiza.",
   },
   "baby-shower": {
-    title: "Baby shower en Tulcán, Carchi | Finca La Clementina",
+    title: "Salón para baby shower en Tulcán | Finca La Clementina",
     description:
       "Organiza tu baby shower en Tulcán, Carchi: decoración, bocaditos, mesa dulce y un ambiente íntimo en la finca. Consulta fechas y cotiza.",
   },
   aniversarios: {
-    title: "Aniversarios en Tulcán, Carchi | Finca La Clementina",
+    title: "Salón para aniversarios en Tulcán | Finca La Clementina",
     description:
       "Celebra tu aniversario en Tulcán, Carchi, con cena, música, flores y fotos en los jardines de la finca. Consulta fechas y pide tu cotización.",
   },
   despedidas: {
-    title: "Despedidas en Tulcán, Carchi | Finca La Clementina",
+    title: "Salón para despedidas en Tulcán | Finca La Clementina",
     description:
       "Despedidas en Tulcán, Carchi: comida, música, fotos y un espacio para reunir a tu gente en la finca. Consulta fechas y pide tu cotización.",
   },
   sociales: {
-    title: "Reuniones sociales en Tulcán | Finca La Clementina",
+    title: "Salón para fiestas y reuniones en Tulcán | La Clementina",
     description:
       "Cumpleaños, reuniones familiares y encuentros de amigos en Tulcán, Carchi, en salón o al aire libre. Consulta fechas y pide tu cotización.",
   },
@@ -126,7 +126,7 @@ const EVENT_SEO: Record<string, { title: string; description: string }> = {
 export function eventSeo(slug: string, title: string, short: string) {
   return (
     EVENT_SEO[slug] ?? {
-      title: `${title} en Tulcán, Carchi | ${siteConfig.name}`,
+      title: `Salón para ${title.toLowerCase()} en Tulcán | ${siteConfig.name}`,
       description: `${short} ${siteConfig.name}, en Tulcán, Carchi. Consulta fechas y pide tu cotización.`,
     }
   );

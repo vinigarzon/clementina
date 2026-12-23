@@ -3,6 +3,7 @@ import { getFeaturedGalleryAssets } from "@/lib/data/gallery";
 import { getPublishedEventTypes } from "@/lib/data/event-types";
 import { getPublishedBlogPosts } from "@/lib/data/blog";
 import { getSiteSettings } from "@/lib/data/site-settings";
+import { getFaq } from "@/lib/faq";
 import { DEFAULT_OG_IMAGE, SITE_URL, absoluteUrl } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { HomeContent } from "./home-content";
@@ -24,6 +25,16 @@ export default async function HomePage() {
     "@type": ["EventVenue", "LocalBusiness"],
     "@id": `${SITE_URL}/#finca`,
     name: settings.site_name,
+    alternateName: ["La Clementina", "La Clementina Convenciones & Eventos"],
+    description:
+      "Salón de eventos con jardines, lago y pérgola en Tulcán, Carchi, Ecuador, cerca de Ipiales. Bodas, quince años, graduaciones y eventos corporativos.",
+    maximumAttendeeCapacity: 500,
+    // Punto de la ficha de Google Maps.
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 0.7846292,
+      longitude: -77.7119447,
+    },
     url: SITE_URL,
     image: absoluteUrl(DEFAULT_OG_IMAGE.url),
     telephone: settings.whatsapp_display,
@@ -40,9 +51,20 @@ export default async function HomePage() {
     sameAs: [settings.instagram_url, settings.facebook_url].filter(Boolean),
   };
 
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: getFaq("es", settings).map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <>
       <JsonLd data={business} />
+      <JsonLd data={faq} />
       <HomeContent
         featuredImages={featured.map((f) => ({
           src: f.image_url,

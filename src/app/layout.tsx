@@ -19,9 +19,9 @@ const fraunces = Fraunces({
 });
 
 const home = pageMetadata({
-  title: "Finca La Clementina | Bodas y eventos en Tulcán, Carchi",
+  title: "Salón de eventos en Tulcán, Carchi | Finca La Clementina",
   description:
-    "Finca para bodas, quince años, graduaciones y eventos corporativos en Tulcán, Carchi. Jardines, salón, catering y flores. Pide tu cotización.",
+    "Salón de eventos y jardines en Tulcán, Carchi, cerca de Ipiales. Bodas, quince años, graduaciones y eventos corporativos con catering. Cotiza.",
   path: "/",
 });
 
@@ -29,7 +29,7 @@ const home = pageMetadata({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Finca La Clementina | Bodas y eventos en Tulcán, Carchi",
+    default: "Salón de eventos en Tulcán, Carchi | Finca La Clementina",
     template: "%s · Finca La Clementina",
   },
   description: home.description,
