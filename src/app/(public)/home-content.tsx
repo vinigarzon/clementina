@@ -86,7 +86,7 @@ export function HomeContent({
               {t("home.hero.cta1")}
             </Link>
             <Link
-              href="/contacto"
+              href="/calculadora-eventos"
               className="inline-flex items-center px-8 py-4 rounded-full bg-clementina-800/40 backdrop-blur-sm border border-cream-50/40 text-cream-50 font-sans text-sm font-medium hover:bg-clementina-800/60 transition-colors"
             >
               {t("home.hero.cta2")}
@@ -295,7 +295,7 @@ export function HomeContent({
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/contacto"
+              href="/calculadora-eventos"
               className="inline-flex items-center px-8 py-4 rounded-full bg-cream-50 text-clementina-800 font-sans text-sm font-medium hover:bg-cream-100 transition-colors"
             >
               {t("home.cta.button1")}

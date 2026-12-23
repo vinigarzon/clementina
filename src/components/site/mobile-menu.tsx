@@ -134,7 +134,7 @@ export function MobileMenu({ scrolled = false }: MobileMenuProps) {
 
           <div className="p-6">
             <Link
-              href="/contacto"
+              href="/calculadora-eventos"
               className="block w-full text-center px-8 py-4 rounded-full bg-cream-50 text-clementina-800 font-sans text-sm font-medium hover:bg-cream-100 transition-colors"
             >
               {t("nav.quote")}

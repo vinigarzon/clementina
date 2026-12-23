@@ -38,14 +38,7 @@ const legacyRedirects = [
   ],
   ["/category/:path*", "/blog"],
   ["/author/:path*", "/blog"],
-]
-  .map(([source, destination]) => ({ source, destination, permanent: true }))
-  // Temporal: la calculadora era la 2.ª página más vista y podría volver.
-  .concat({
-    source: "/calculadora-eventos",
-    destination: "/contacto",
-    permanent: false,
-  });
+].map(([source, destination]) => ({ source, destination, permanent: true }));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

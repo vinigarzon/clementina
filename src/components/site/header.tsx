@@ -94,7 +94,7 @@ export function Header() {
               <LanguageToggle light={!scrolled} />
             </div>
             <Link
-              href="/contacto"
+              href="/calculadora-eventos"
               className={cn(
                 "hidden sm:inline-flex items-center px-5 py-2.5 rounded-full font-sans text-sm font-medium transition-colors",
                 scrolled

@@ -64,6 +64,8 @@ export function EventTypeContent({
     ? event.whatsappMessageEn
     : event.whatsappMessageEs;
 
+  const quoteHref = `/calculadora-eventos?evento=${event.slug}`;
+
   const whatsappText =
     customWhatsapp ||
     t("event.whatsappDefault").replace("{event}", title.toLowerCase());
@@ -108,7 +110,7 @@ export function EventTypeContent({
 
           <div className="flex flex-wrap gap-3 mt-10">
             <Link
-              href="/contacto"
+              href={quoteHref}
               className="inline-flex items-center px-7 py-3 rounded-full bg-cream-50 text-clementina-800 font-sans text-sm font-medium hover:bg-cream-100 transition-colors"
             >
               {t("event.cta.quote")}
@@ -261,7 +263,7 @@ export function EventTypeContent({
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/contacto"
+              href={quoteHref}
               className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-cream-50 text-clementina-800 font-sans text-sm font-medium hover:bg-cream-100 transition-colors"
             >
               {t("event.finalCta.button1")}

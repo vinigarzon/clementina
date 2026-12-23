@@ -8,6 +8,7 @@ const STATIC_PATHS = [
   "/la-finca",
   "/tipos-de-eventos",
   "/galeria",
+  "/calculadora-eventos",
   "/calendario",
   "/contacto",
   "/equipo",
