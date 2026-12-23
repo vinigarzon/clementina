@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 import type { Locale } from "./messages";
-import { messages, detectLocale } from "./messages";
+import { messages } from "./messages";
 
 interface LocaleContextValue {
   locale: Locale;
@@ -26,21 +26,18 @@ interface LocaleProviderProps {
 }
 
 export function LocaleProvider({ children }: LocaleProviderProps) {
-  // Inicializa en español; el detector real corre en useEffect (cliente)
   const [locale, setLocaleState] = useState<Locale>("es");
 
-  // Detección inicial al montar
+  // El sitio abre siempre en español y solo cambia si el visitante eligió
+  // otro idioma. No se usa navigator.language: un buscador que navega en
+  // inglés vería textos en inglés en páginas con título en español.
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
       if (saved === "es" || saved === "en") {
         setLocaleState(saved);
         document.documentElement.lang = saved;
-        return;
       }
-      const detected = detectLocale(navigator.language);
-      setLocaleState(detected);
-      document.documentElement.lang = detected;
     } catch {
       // Si localStorage está bloqueado, simplemente quedamos en español
     }
