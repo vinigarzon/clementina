@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LaFincaContent } from "./la-finca-content";
 
-export const metadata: Metadata = {
-  title: "La Finca | Finca La Clementina - Eventos en Tulcán, Carchi",
+export const metadata: Metadata = pageMetadata({
+  title: "Salón y jardines para eventos en Tulcán | La Clementina",
   description:
-    "Conoce Finca La Clementina: salón de eventos, áreas verdes, lago artificial, pérgola para bodas, parqueadero y servicios integrales para celebraciones en Tulcán, Carchi.",
-};
+    "Conoce Finca La Clementina: salón de eventos, áreas verdes, lago artificial, pérgola para bodas y parqueadero para celebraciones en Tulcán, Carchi.",
+  path: "/la-finca",
+});
 
 export default function LaFincaPage() {
   return <LaFincaContent />;

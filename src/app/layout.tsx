@@ -3,6 +3,7 @@ import { Inter, Fraunces } from "next/font/google";
 import { LocaleProvider } from "@/i18n/locale-context";
 import { SiteSettingsProvider } from "@/components/site/site-settings-provider";
 import { getSiteSettings } from "@/lib/data/site-settings";
+import { SITE_URL, pageMetadata } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,13 +18,24 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
+const home = pageMetadata({
+  title: "Finca La Clementina | Bodas y eventos en Tulcán, Carchi",
+  description:
+    "Finca para bodas, quince años, graduaciones y eventos corporativos en Tulcán, Carchi. Jardines, salón, catering y flores. Pide tu cotización.",
+  path: "/",
+});
+
+// La URL canónica se define en cada página, no aquí, para que ninguna la herede.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Finca La Clementina · Convenciones & Eventos en Carchi",
+    default: "Finca La Clementina | Bodas y eventos en Tulcán, Carchi",
     template: "%s · Finca La Clementina",
   },
-  description:
-    "Finca exclusiva en Carchi, Ecuador. Bodas, quinces, grados, eventos corporativos y sociales en un entorno natural impresionante con servicios de alta calidad.",
+  description: home.description,
+  openGraph: home.openGraph,
+  twitter: home.twitter,
+  verification: { google: "ca-R4erfjmEzCANb9fqJp-icR51P5nHQVHJ0qLUZY60" },
 };
 
 export default async function RootLayout({

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getPublishedGalleryAssets } from "@/lib/data/gallery";
 import { GaleriaContent } from "./galeria-content";
 
-export const metadata: Metadata = {
-  title: "Galería",
+export const metadata: Metadata = pageMetadata({
+  title: "Galería de bodas y eventos | Finca La Clementina, Tulcán",
   description:
-    "Imágenes de bodas, quinces, eventos corporativos y celebraciones que hemos vivido en Finca La Clementina.",
-};
+    "Imágenes de bodas, quince años, eventos corporativos y celebraciones que hemos vivido en Finca La Clementina, en Tulcán, Carchi.",
+  path: "/galeria",
+});
 
 export const revalidate = 60;
 

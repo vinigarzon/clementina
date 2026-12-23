@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   getMonthHolds,
   calculateMonthStats,
 } from "@/lib/data/date-holds";
 import { CalendarView } from "./calendar-view";
 
-export const metadata: Metadata = {
-  title: "Calendario de disponibilidad",
+export const metadata: Metadata = pageMetadata({
+  title: "Fechas disponibles para tu evento | Finca La Clementina",
   description:
-    "Consulta qué fechas están disponibles para tu evento en Finca La Clementina.",
-};
+    "Consulta qué fechas están disponibles para tu boda, quince años o evento en Finca La Clementina, en Tulcán, Carchi.",
+  path: "/calendario",
+});
 
 export const revalidate = 60;
 

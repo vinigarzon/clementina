@@ -10,6 +10,8 @@ import {
   sanitizeBlogHtml,
   markdownFallbackToHtml,
 } from "@/lib/blog-html";
+import { breadcrumbs, eventSeo, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
 import { EventTypeContent } from "./event-type-content";
 
 interface PageProps {
@@ -24,13 +26,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const event = await getEventTypeBySlug(slug);
   if (!event) return {};
-  return {
-    title: event.title_es,
-    description: event.short_es,
-    openGraph: {
-      images: event.image_url ? [event.image_url] : undefined,
-    },
-  };
+  return pageMetadata({
+    ...eventSeo(event.slug, event.title_es, event.short_es),
+    path: `/tipos-de-eventos/${event.slug}`,
+    image: event.image_url,
+  });
 }
 
 const SLUG_TO_GALLERY_TAG: Record<string, string> = {
@@ -78,38 +78,47 @@ export default async function EventTypePage({ params }: PageProps) {
     null;
 
   return (
-    <EventTypeContent
-      event={{
-        slug: event.slug,
-        title_es: event.title_es,
-        title_en: event.title_en ?? event.title_es,
-        short_es: event.short_es,
-        short_en: event.short_en ?? event.short_es,
-        description_es: event.description_es,
-        description_en: event.description_en ?? event.description_es,
-        highlights_es: event.highlights_es ?? [],
-        highlights_en:
-          (event as { highlights_en?: string[] | null }).highlights_en ??
-          event.highlights_es ??
-          [],
-        image_url: event.image_url,
-        whatsappMessageEs,
-        whatsappMessageEn,
-        bodyHtmlEs,
-        bodyHtmlEn,
-      }}
-      others={others.map((o) => ({
-        id: o.id,
-        slug: o.slug,
-        title_es: o.title_es,
-        title_en: o.title_en ?? o.title_es,
-        image_url: o.image_url,
-      }))}
-      gallery={gallery.map((g) => ({
-        src: g.image_url,
-        alt_es: g.alt_es,
-        alt_en: g.alt_en ?? g.alt_es,
-      }))}
-    />
+    <>
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Inicio", path: "/" },
+          { name: "Eventos", path: "/tipos-de-eventos" },
+          { name: event.title_es, path: `/tipos-de-eventos/${event.slug}` },
+        ])}
+      />
+      <EventTypeContent
+        event={{
+          slug: event.slug,
+          title_es: event.title_es,
+          title_en: event.title_en ?? event.title_es,
+          short_es: event.short_es,
+          short_en: event.short_en ?? event.short_es,
+          description_es: event.description_es,
+          description_en: event.description_en ?? event.description_es,
+          highlights_es: event.highlights_es ?? [],
+          highlights_en:
+            (event as { highlights_en?: string[] | null }).highlights_en ??
+            event.highlights_es ??
+            [],
+          image_url: event.image_url,
+          whatsappMessageEs,
+          whatsappMessageEn,
+          bodyHtmlEs,
+          bodyHtmlEn,
+        }}
+        others={others.map((o) => ({
+          id: o.id,
+          slug: o.slug,
+          title_es: o.title_es,
+          title_en: o.title_en ?? o.title_es,
+          image_url: o.image_url,
+        }))}
+        gallery={gallery.map((g) => ({
+          src: g.image_url,
+          alt_es: g.alt_es,
+          alt_en: g.alt_en ?? g.alt_es,
+        }))}
+      />
+    </>
   );
 }

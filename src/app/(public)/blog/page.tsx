@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getPublishedBlogPosts } from "@/lib/data/blog";
 import { BlogListContent } from "./blog-list-content";
 
-export const metadata: Metadata = {
-  title: "Inspiración",
+export const metadata: Metadata = pageMetadata({
+  title: "Ideas para bodas y eventos | Finca La Clementina",
   description:
-    "Ideas, tendencias y consejos para planear tu evento perfecto en Finca La Clementina.",
-};
+    "Ideas, tendencias y consejos para planear tu boda o evento en Finca La Clementina, en Tulcán, Carchi.",
+  path: "/blog",
+});
 
 export const revalidate = 60;
 

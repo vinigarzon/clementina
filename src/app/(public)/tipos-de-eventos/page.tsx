@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getPublishedEventTypes } from "@/lib/data/event-types";
 import { EventsListContent } from "./events-list-content";
 
-export const metadata: Metadata = {
-  title: "Tipos de eventos",
+export const metadata: Metadata = pageMetadata({
+  title: "Eventos en Tulcán: bodas, quinces y más | La Clementina",
   description:
-    "Bodas, quinces, grados, eventos corporativos, bautizos, baby showers, aniversarios, despedidas y reuniones sociales. Cada celebración encuentra su lugar.",
-};
+    "Bodas, quince años, graduaciones, eventos corporativos, bautizos, baby showers y reuniones sociales en Finca La Clementina, Tulcán, Carchi.",
+  path: "/tipos-de-eventos",
+});
 
 export const revalidate = 60;
 
