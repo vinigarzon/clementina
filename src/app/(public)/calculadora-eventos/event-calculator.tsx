@@ -1,51 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/site/page-hero";
 import { useSiteSettings } from "@/components/site/site-settings-provider";
 import { useLocale } from "@/i18n/locale-context";
-import type { PublicCatalogItem } from "@/lib/data/public-catalog";
 import { cn } from "@/lib/cn";
-import { formatMoney } from "@/lib/money";
 
 const MIN_GUESTS = 10;
 const MAX_GUESTS = 500;
 
 const COPY = {
   es: {
-    eyebrow: "Calculadora de eventos",
-    title: "Arma el presupuesto de tu evento",
+    eyebrow: "Sin compromiso",
+    title: "Cotiza tu evento",
     description:
-      "Elige el tipo de evento, los invitados y los servicios. Al final nos envías el resumen por WhatsApp y te confirmamos la cotización.",
+      "Elige el tipo de evento, los invitados y los servicios. Nos llega tu resumen por WhatsApp y te respondemos con la cotización.",
     type: "¿Qué vas a celebrar?",
     guests: "¿Cuántos invitados?",
     guestsUnit: "invitados",
     date: "¿Tienes fecha?",
     dateHint: "Opcional. Puede ser aproximada.",
     services: "¿Qué necesitas?",
-    other: "Otros servicios",
-    units: {
-      persona: "por persona",
-      hora: "por hora",
-      unidad: "por unidad",
-      paquete: "paquete",
-      servicio: "por evento",
-    } as Record<string, string>,
-    hours: "horas",
-    quantity: "cantidad",
-    less: "Quitar uno",
-    more: "Agregar uno",
-    summary: "Tu presupuesto",
-    empty: "Elige los servicios para ver tu presupuesto.",
-    total: "Total estimado",
-    perGuest: "por invitado",
-    disclaimer:
-      "Valor referencial. La cotización final depende de la fecha, el montaje y los impuestos.",
-    noPrice: "Elige lo que necesitas y te enviamos el precio por WhatsApp.",
+    summary: "Tu evento",
+    hint: "Elige lo que necesitas y te enviamos el precio por WhatsApp.",
     send: "Pedir cotización por WhatsApp",
     calendar: "Ver fechas disponibles",
+    form: "Prefiero dejar mis datos",
     hello: "Hola, quiero una cotización para un evento en Finca La Clementina.",
     mType: "Evento",
     mGuests: "Invitados",
@@ -56,7 +38,7 @@ const COPY = {
       "Lo que más pesa es el número de invitados, porque la comida y la bebida se calculan por persona. Después vienen la decoración, la música y las horas de evento.",
       "La fecha también cuenta. Si puedes mover el día, dínoslo y buscamos la opción que más te convenga.",
     ],
-    services_list: [
+    serviceList: [
       "Salón",
       "Carpas al aire libre",
       "Catering",
@@ -68,37 +50,21 @@ const COPY = {
     ],
   },
   en: {
-    eyebrow: "Event calculator",
-    title: "Build your event budget",
+    eyebrow: "No obligation",
+    title: "Get a quote for your event",
     description:
-      "Choose the type of event, the guests and the services. Then send us the summary on WhatsApp and we will confirm your quote.",
+      "Choose the type of event, the guests and the services. We get your summary on WhatsApp and reply with a quote.",
     type: "What are you celebrating?",
     guests: "How many guests?",
     guestsUnit: "guests",
     date: "Do you have a date?",
     dateHint: "Optional. It can be approximate.",
     services: "What do you need?",
-    other: "Other services",
-    units: {
-      persona: "per person",
-      hora: "per hour",
-      unidad: "per unit",
-      paquete: "package",
-      servicio: "per event",
-    } as Record<string, string>,
-    hours: "hours",
-    quantity: "quantity",
-    less: "Remove one",
-    more: "Add one",
-    summary: "Your budget",
-    empty: "Choose services to see your budget.",
-    total: "Estimated total",
-    perGuest: "per guest",
-    disclaimer:
-      "Reference value. The final quote depends on the date, the setup and taxes.",
-    noPrice: "Choose what you need and we will send you the price on WhatsApp.",
+    summary: "Your event",
+    hint: "Choose what you need and we will send you the price on WhatsApp.",
     send: "Request a quote on WhatsApp",
     calendar: "See available dates",
+    form: "I would rather leave my details",
     hello: "Hi, I would like a quote for an event at Finca La Clementina.",
     mType: "Event",
     mGuests: "Guests",
@@ -109,7 +75,7 @@ const COPY = {
       "The number of guests matters most, because food and drinks are priced per person. Decoration, music and event hours come next.",
       "The date counts too. If yours is flexible, tell us and we will look for the option that suits you best.",
     ],
-    services_list: [
+    serviceList: [
       "Event hall",
       "Outdoor tents",
       "Catering",
@@ -123,51 +89,28 @@ const COPY = {
 };
 
 interface EventCalculatorProps {
+  initialType?: string;
   eventTypes: { slug: string; title_es: string; title_en: string }[];
-  catalog: PublicCatalogItem[];
 }
 
-const STEPPER_UNITS = ["hora", "unidad"];
-
-export function EventCalculator({ eventTypes, catalog }: EventCalculatorProps) {
+export function EventCalculator({
+  initialType,
+  eventTypes,
+}: EventCalculatorProps) {
   const { locale } = useLocale();
   const { whatsapp_number } = useSiteSettings();
   const c = COPY[locale];
   const isEn = locale === "en";
 
-  const [type, setType] = useState(eventTypes[0]?.slug ?? "");
+  const [type, setType] = useState(
+    (eventTypes.find((e) => e.slug === initialType) ?? eventTypes[0])?.slug ??
+      "",
+  );
   const [guests, setGuests] = useState(100);
   const [date, setDate] = useState("");
-  /** id → cantidad elegida (para ítems por hora o unidad). */
-  const [selected, setSelected] = useState<Record<string, number>>({});
+  const [chosen, setChosen] = useState<number[]>([]);
 
-  const hasPrices = catalog.length > 0;
-
-  const groups = useMemo(() => {
-    const map = new Map<string, PublicCatalogItem[]>();
-    for (const item of catalog) {
-      const key = (isEn ? item.category_en : item.category_es) ?? c.other;
-      map.set(key, [...(map.get(key) ?? []), item]);
-    }
-    return [...map.entries()];
-  }, [catalog, isEn, c.other]);
-
-  const lines = catalog
-    .filter((i) => selected[i.id])
-    .map((i) => {
-      const quantity = i.unit_type === "persona" ? guests : selected[i.id];
-      return {
-        id: i.id,
-        name: isEn ? i.name_en : i.name_es,
-        quantity,
-        amount: quantity * i.sale_price,
-      };
-    });
-  const total = lines.reduce((sum, l) => sum + l.amount, 0);
-
-  const chosenNames = hasPrices
-    ? lines.map((l) => l.name)
-    : c.services_list.filter((_, i) => selected[`s${i}`]);
+  const chosenNames = c.serviceList.filter((_, i) => chosen.includes(i));
 
   const currentType = eventTypes.find((e) => e.slug === type);
   const typeName = currentType
@@ -183,16 +126,7 @@ export function EventCalculator({ eventTypes, catalog }: EventCalculatorProps) {
     `${c.mGuests}: ${guests}`,
     date && `${c.mDate}: ${date}`,
     chosenNames.length > 0 &&
-      `${c.mServices}:\n${
-        hasPrices
-          ? lines
-              .map(
-                (l) => `- ${l.name} (x${l.quantity}): ${formatMoney(l.amount)}`,
-              )
-              .join("\n")
-          : chosenNames.map((n) => `- ${n}`).join("\n")
-      }`,
-    total > 0 && `${c.total}: ${formatMoney(total)}`,
+      `${c.mServices}:\n${chosenNames.map((n) => `- ${n}`).join("\n")}`,
   ]
     .filter((l) => l !== false && l !== null && l !== undefined)
     .filter((l, i) => l !== "" || i === 1)
@@ -203,16 +137,11 @@ export function EventCalculator({ eventTypes, catalog }: EventCalculatorProps) {
     setGuests(Math.min(MAX_GUESTS, Math.max(1, Math.round(value))));
   }
 
-  function setQuantity(id: string, quantity: number) {
-    setSelected((s) => {
-      const next = { ...s };
-      if (quantity <= 0) delete next[id];
-      else next[id] = quantity;
-      return next;
-    });
+  function toggle(index: number) {
+    setChosen((list) =>
+      list.includes(index) ? list.filter((i) => i !== index) : [...list, index],
+    );
   }
-
-  const toggle = (id: string) => setQuantity(id, selected[id] ? 0 : 1);
 
   const sectionTitle =
     "font-display text-2xl md:text-3xl text-clementina-800 leading-tight mb-6";
@@ -321,95 +250,25 @@ export function EventCalculator({ eventTypes, catalog }: EventCalculatorProps) {
 
               <div>
                 <h2 className={sectionTitle}>{c.services}</h2>
-                {hasPrices ? (
-                  <div className="space-y-10">
-                    {groups.map(([category, items]) => (
-                      <div key={category}>
-                        <h3 className="font-sans text-sm font-medium text-clementina-700 mb-3">
-                          {category}
-                        </h3>
-                        <div className="space-y-3">
-                          {items.map((item) => {
-                            const quantity = selected[item.id] ?? 0;
-                            const active = quantity > 0;
-                            return (
-                              <div key={item.id}>
-                                <button
-                                  type="button"
-                                  aria-pressed={active}
-                                  onClick={() => toggle(item.id)}
-                                  className={optionClass(active)}
-                                >
-                                  {check(active)}
-                                  <span className="flex-1 font-sans text-base text-clementina-900">
-                                    {isEn ? item.name_en : item.name_es}
-                                  </span>
-                                  <span className="text-right font-sans text-sm text-clementina-900/70">
-                                    <span className="block text-base font-medium text-clementina-800">
-                                      {formatMoney(item.sale_price)}
-                                    </span>
-                                    {c.units[item.unit_type] ?? item.unit_type}
-                                  </span>
-                                </button>
-                                {active &&
-                                  STEPPER_UNITS.includes(item.unit_type) && (
-                                    <div className="mt-2 flex items-center justify-end gap-3 font-sans text-sm text-clementina-900/70">
-                                      <button
-                                        type="button"
-                                        aria-label={c.less}
-                                        onClick={() =>
-                                          setQuantity(item.id, quantity - 1)
-                                        }
-                                        className="h-10 w-10 rounded-full border border-clementina-200 bg-white text-lg text-clementina-800 hover:border-clementina-500"
-                                      >
-                                        −
-                                      </button>
-                                      <span className="min-w-20 text-center">
-                                        {quantity}{" "}
-                                        {item.unit_type === "hora"
-                                          ? c.hours
-                                          : c.quantity}
-                                      </span>
-                                      <button
-                                        type="button"
-                                        aria-label={c.more}
-                                        onClick={() =>
-                                          setQuantity(item.id, quantity + 1)
-                                        }
-                                        className="h-10 w-10 rounded-full border border-clementina-200 bg-white text-lg text-clementina-800 hover:border-clementina-500"
-                                      >
-                                        +
-                                      </button>
-                                    </div>
-                                  )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {c.services_list.map((name, i) => {
-                      const active = Boolean(selected[`s${i}`]);
-                      return (
-                        <button
-                          key={name}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => toggle(`s${i}`)}
-                          className={optionClass(active)}
-                        >
-                          {check(active)}
-                          <span className="font-sans text-base text-clementina-900">
-                            {name}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {c.serviceList.map((name, i) => {
+                    const active = chosen.includes(i);
+                    return (
+                      <button
+                        key={name}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => toggle(i)}
+                        className={optionClass(active)}
+                      >
+                        {check(active)}
+                        <span className="font-sans text-base text-clementina-900">
+                          {name}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
@@ -423,57 +282,15 @@ export function EventCalculator({ eventTypes, catalog }: EventCalculatorProps) {
                 </p>
 
                 <div aria-live="polite">
-                  {hasPrices ? (
-                    lines.length === 0 ? (
-                      <p className="font-sans text-base text-cream-100/85">
-                        {c.empty}
-                      </p>
-                    ) : (
-                      <>
-                        <ul className="space-y-3 font-sans text-sm">
-                          {lines.map((l) => (
-                            <li
-                              key={l.id}
-                              className="flex justify-between gap-4"
-                            >
-                              <span className="text-cream-100/85">
-                                {l.name}
-                              </span>
-                              <span className="tabular-nums">
-                                {formatMoney(l.amount)}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                        <div className="mt-6 pt-6 border-t border-cream-100/20">
-                          <p className="font-sans text-sm text-cream-100/80">
-                            {c.total}
-                          </p>
-                          <p className="font-display text-4xl tabular-nums">
-                            {formatMoney(total)}
-                          </p>
-                          <p className="font-sans text-sm text-cream-100/80 mt-1">
-                            {formatMoney(total / guests)} {c.perGuest}
-                          </p>
-                        </div>
-                        <p className="font-sans text-xs text-cream-100/75 leading-relaxed mt-5">
-                          {c.disclaimer}
-                        </p>
-                      </>
-                    )
-                  ) : (
-                    <>
-                      <p className="font-sans text-base text-cream-100/85">
-                        {c.noPrice}
-                      </p>
-                      {chosenNames.length > 0 && (
-                        <ul className="mt-5 space-y-2 font-sans text-sm">
-                          {chosenNames.map((n) => (
-                            <li key={n}>{n}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </>
+                  <p className="font-sans text-base text-cream-100/85">
+                    {c.hint}
+                  </p>
+                  {chosenNames.length > 0 && (
+                    <ul className="mt-5 space-y-2 font-sans text-sm">
+                      {chosenNames.map((n) => (
+                        <li key={n}>{n}</li>
+                      ))}
+                    </ul>
                   )}
                 </div>
 
@@ -490,6 +307,12 @@ export function EventCalculator({ eventTypes, catalog }: EventCalculatorProps) {
                   className="mt-3 flex w-full items-center justify-center rounded-full border border-cream-50/40 px-6 py-4 font-sans text-sm font-medium hover:bg-cream-50/10 transition-colors"
                 >
                   {c.calendar}
+                </Link>
+                <Link
+                  href="/contacto"
+                  className="mt-5 block text-center font-sans text-sm text-cream-100/85 underline underline-offset-4 hover:text-cream-50"
+                >
+                  {c.form}
                 </Link>
               </div>
             </aside>
