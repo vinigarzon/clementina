@@ -14,6 +14,7 @@ export function Footer() {
     { href: "/la-finca", labelKey: "nav.about" },
     { href: "/tipos-de-eventos", labelKey: "nav.events" },
     { href: "/galeria", labelKey: "nav.gallery" },
+    { href: "/calculadora-eventos", labelKey: "nav.calculator" },
     { href: "/calendario", labelKey: "nav.calendar" },
     { href: "/blog", labelKey: "nav.blog" },
   ];

@@ -29,6 +29,7 @@ ${getFaq("es", settings)
 ## Páginas principales
 
 - [La finca](${absoluteUrl("/la-finca")}): instalaciones, capacidad y servicios
+- [Calculadora de presupuesto](${absoluteUrl("/calculadora-eventos")}): estima el costo de una boda o evento
 - [Disponibilidad](${absoluteUrl("/calendario")}): calendario de fechas
 - [Galería](${absoluteUrl("/galeria")}): fotos de eventos
 - [Contacto y cotizaciones](${absoluteUrl("/contacto")})
